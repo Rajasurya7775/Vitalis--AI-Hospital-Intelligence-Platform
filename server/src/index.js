@@ -15,6 +15,17 @@ app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? "*" }));
 app.use(express.json({ limit: "1mb" }));
 app.use(morgan("tiny"));
 
+// Ensure DB is connected for every request (essential for Serverless)
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("[db] connection failed:", err.message);
+    next(err);
+  }
+});
+
 app.get("/api/health", (_req, res) => res.json({ ok: true, uptime: process.uptime() }));
 app.use("/api/auth", authRoutes);
 app.use("/api/hospital", hospitalRoutes);
@@ -28,12 +39,10 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ error: err.message || "Internal server error" });
 });
 
-const port = Number(process.env.PORT || 4000);
-connectDB()
-  .then(() => app.listen(port, () => console.log(`[api] listening on :${port}`)))
-  .catch((err) => {
-    console.error("[db] connection failed:", err.message);
-    process.exit(1);
-  });
+// Only listen when running locally, not in Vercel Serverless environment
+if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  const port = Number(process.env.PORT || 4000);
+  app.listen(port, () => console.log(`[api] listening on :${port}`));
+}
 
 export default app;
