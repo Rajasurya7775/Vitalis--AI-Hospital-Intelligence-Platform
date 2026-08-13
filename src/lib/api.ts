@@ -9,9 +9,10 @@ import { useEffect, useState } from "react";
 
 import type { DeptStat, Insight, Simulation, Stage } from "@/lib/engine-types";
 
+const isProd = import.meta.env.PROD;
 export const API_URL =
   (import.meta.env["VITE_API_URL"] as string | undefined)?.replace(/\/$/, "") ??
-  "http://localhost:4000";
+  (isProd ? "" : "http://localhost:4000");
 
 const TOKEN_KEY = "shi.token";
 
