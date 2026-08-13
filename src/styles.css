@@ -1,0 +1,236 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Vitalis — Smart Hospital Intelligence Platform design system.
+ * Obsidian neutrals + a single jade signal accent. No hospital blue.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-positive: var(--positive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(0.158 0.008 260);
+  --foreground: oklch(0.951 0.006 90);
+  --surface: oklch(0.194 0.009 262);
+  --surface-2: oklch(0.229 0.011 262);
+
+  --card: oklch(0.194 0.009 262);
+  --card-foreground: oklch(0.951 0.006 90);
+  --popover: oklch(0.211 0.011 262);
+  --popover-foreground: oklch(0.951 0.006 90);
+
+  --primary: oklch(0.808 0.132 168);
+  --primary-foreground: oklch(0.18 0.03 168);
+
+  --secondary: oklch(0.245 0.012 262);
+  --secondary-foreground: oklch(0.93 0.006 90);
+
+  --muted: oklch(0.245 0.012 262);
+  --muted-foreground: oklch(0.688 0.012 262);
+
+  --accent: oklch(0.262 0.014 262);
+  --accent-foreground: oklch(0.951 0.006 90);
+
+  --destructive: oklch(0.664 0.185 22);
+  --destructive-foreground: oklch(0.98 0.01 22);
+  --warning: oklch(0.812 0.145 78);
+  --warning-foreground: oklch(0.22 0.05 78);
+  --positive: oklch(0.808 0.132 168);
+
+  --border: oklch(1 0 0 / 8%);
+  --border-strong: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.808 0.132 168 / 60%);
+
+  --chart-1: oklch(0.808 0.132 168);
+  --chart-2: oklch(0.72 0.11 232);
+  --chart-3: oklch(0.812 0.145 78);
+  --chart-4: oklch(0.664 0.185 22);
+  --chart-5: oklch(0.72 0.09 300);
+
+  --sidebar: oklch(0.176 0.009 262);
+  --sidebar-foreground: oklch(0.88 0.006 90);
+  --sidebar-primary: oklch(0.808 0.132 168);
+  --sidebar-primary-foreground: oklch(0.18 0.03 168);
+  --sidebar-accent: oklch(0.245 0.012 262);
+  --sidebar-accent-foreground: oklch(0.951 0.006 90);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.808 0.132 168 / 50%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: oklch(0.808 0.132 168 / 25%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 10%);
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* ---------- utilities ---------- */
+
+@utility panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@utility panel-quiet {
+  background: color-mix(in oklab, var(--color-surface) 60%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@utility hairline {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  font-weight: 500;
+}
+
+@utility grid-fade {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black, transparent 75%);
+}
+
+@utility aurora {
+  background:
+    radial-gradient(60% 50% at 15% 0%, oklch(0.808 0.132 168 / 16%), transparent 70%),
+    radial-gradient(50% 45% at 85% 10%, oklch(0.72 0.11 232 / 12%), transparent 70%);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.808 0.132 168 / 45%);
+  }
+  70% {
+    box-shadow: 0 0 0 8px oklch(0.808 0.132 168 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.808 0.132 168 / 0%);
+  }
+}
+
+@utility live-dot {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
